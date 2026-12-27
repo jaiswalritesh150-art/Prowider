@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  ADMIN
+  PROVIDER
+}
+enum UserStatus {
+  PENDING_APPROVAL
+  ACTIVE
+}
+enum LeadStatus {
+  PENDING
+  ASSIGNED
+}
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  name         String
+  businessName String?
+  mobile       String?
+  city         String?
+  role         Role       @default(PROVIDER)
+  status       UserStatus @default(PENDING_APPROVAL)
+  provider     Provider?
+  createdAt    DateTime   @default(now())
+}
+model Service {
+  id        Int               @id
+  name      String            @unique
+  providers ProviderService[]
+  leads     Lead[]
+  cursor    AllocationCursor?
+}
+model Provider {
+  id            Int               @id
+  name          String
+  active        Boolean           @default(true)
+  monthlyQuota  Int               @default(10)
+  leadsReceived Int               @default(0)
+  quotaPeriod   String            @default("")
+  userId        String?           @unique
+  user          User?             @relation(fields: [userId], references: [id])
+  services      ProviderService[]
+  assignments   LeadAssignment[]
+}
+model ProviderService {
+  providerId Int
+  serviceId  Int
+  provider   Provider @relation(fields: [providerId], references: [id])
+  service    Service  @relation(fields: [serviceId], references: [id])
+  @@id([providerId, serviceId])
+}
+model Lead {
+  id            String           @id @default(cuid())
+  customerName  String
+  mobile        String
+  city          String
+  description   String
+  serviceId     Int
+  service       Service          @relation(fields: [serviceId], references: [id])
+  status        LeadStatus       @default(PENDING)
+  pendingReason String?
+  assignments   LeadAssignment[]
+  createdAt     DateTime         @default(now())
+  @@unique([mobile, serviceId])
+  @@index([status, createdAt])
+}
+model LeadAssignment {
+  leadId     String
+  providerId Int
+  lead       Lead     @relation(fields: [leadId], references: [id])
+  provider   Provider @relation(fields: [providerId], references: [id])
+  createdAt  DateTime @default(now())
+  @@id([leadId, providerId])
+  @@index([providerId])
+}
+model AllocationCursor {
+  serviceId Int     @id
+  lastId    Int     @default(0)
+  service   Service @relation(fields: [serviceId], references: [id])
+}
