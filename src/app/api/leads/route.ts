@@ -16,7 +16,8 @@ export async function POST(req: Request) {
     id = (await db.lead.create({ data: input.data })).id;
   } catch (e) {
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") return Response.json({ error: "You already sent an enquiry for this service" }, { status: 409 });
-    throw e;
+    console.error("Lead save failed", e);
+    return Response.json({ error: "Could not save your enquiry. Please try again." }, { status: 500 });
   }
   try {
     const lead = await allocate(id);

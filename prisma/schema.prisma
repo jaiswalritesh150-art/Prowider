@@ -25,6 +25,7 @@ model User {
   businessName String?
   mobile       String?
   city         String?
+  serviceIds   Int[]      @default([])
   role         Role       @default(PROVIDER)
   status       UserStatus @default(PENDING_APPROVAL)
   provider     Provider?

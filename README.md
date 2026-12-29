@@ -19,3 +19,6 @@ One transaction locks the lead and candidate providers (in id order), checks quo
 
 ## Not built yet
 Dashboards, landing, register, password reset and unauthorized pages, test tools, SSE, subscriptions, webhooks, notifications and retry, Tailwind, remember-me, database/integration tests, OpenAPI, Render guide.
+
+## Rate limiting limits
+Counters live in one server process: they reset on restart and are not shared between instances. Public routes key on `x-forwarded-for`, which can be faked without a trusted proxy. Login keys on email, so others can temporarily block an account.

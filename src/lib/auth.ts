@@ -12,8 +12,15 @@ export const authOptions: NextAuthOptions = {
     credentials: { email: {}, password: {} },
     async authorize(c) {
       const email = c?.email?.toLowerCase().trim();
-      if (!email || !c?.password || !allowed(`login:${email}`, 5)) return null;
-      const user = await db.user.findUnique({ where: { email } });
+      if (!email || !c?.password) return null;
+      if (!allowed(`login:${email}`, 5)) throw new Error("RATE_LIMITED");
+      let user;
+      try {
+        user = await db.user.findUnique({ where: { email } });
+      } catch (e) {
+        console.error("Login lookup failed", e);
+        throw new Error("SERVER"); // keeps database details out of the response
+      }
       if (!user || !(await bcrypt.compare(c.password, user.passwordHash)) || user.status !== "ACTIVE") return null;
       return { id: user.id, email: user.email, name: user.name };
     },
