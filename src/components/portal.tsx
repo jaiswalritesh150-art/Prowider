@@ -1,6 +1,6 @@
 import { LogOut, Route } from "lucide-react";
 export function Portal({ title, who, nav, children }: { title: string; who: string; nav: [string, string][]; children: React.ReactNode }) {
-  return <div className="min-h-screen md:grid md:grid-cols-[220px_1fr]">
+  return <div className="dark-scope min-h-screen md:grid md:grid-cols-[220px_1fr]">
     <aside className="border-b border-slate-800 bg-panel p-4 md:sticky md:top-0 md:h-screen md:border-b-0 md:border-r">
       <p className="flex items-center gap-2 font-bold"><Route aria-hidden className="h-5 w-5 text-cyan-400" />Prowider</p>
       <nav className="mt-4 flex gap-1 overflow-x-auto text-sm md:flex-col">

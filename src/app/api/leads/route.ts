@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
-import { allocate } from "@/lib/allocate";
+import { tryAllocate } from "@/lib/retry";
 import { allowed } from "@/lib/limit";
 import { requireRole } from "@/lib/auth";
 
@@ -19,13 +19,8 @@ export async function POST(req: Request) {
     console.error("Lead save failed", e);
     return Response.json({ error: "Could not save your enquiry. Please try again." }, { status: 500 });
   }
-  try {
-    const lead = await allocate(id);
-    return Response.json({ id, status: lead.status }, { status: 201 });
-  } catch (e) {
-    console.error("Allocation failed", id, e);
-    return Response.json({ id, status: "PENDING" }, { status: 202 });
-  }
+  const { failed, status } = await tryAllocate(id);
+  return Response.json({ id, status }, { status: failed ? 202 : 201 });
 }
 /** Admins see all leads; providers see only their own. */
 export async function GET() {

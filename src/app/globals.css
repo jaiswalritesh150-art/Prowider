@@ -199,3 +199,14 @@ html[data-theme="dark"] .bg-slate-950 {
 .overflow-hidden {
   overflow: hidden;
 }
+
+/* Dashboards stay dark whichever public theme is selected */
+.dark-scope { color-scheme: dark; --surface: #0f172a; --surface-soft: #151d32; --border-color: #293449; --text-primary: #f1f5f9; background: #080b16; color: var(--text-primary); }
+
+/* Dark theme contrast fixes */
+html[data-theme="dark"] .bg-slate-100 { background-color: #151d32 !important; }
+html[data-theme="dark"] .text-gray-900 { color: #f1f5f9 !important; }
+html[data-theme="dark"] .bg-gradient-to-r.from-violet-50 { background-image: none; background-color: #211a38; }
+html[data-theme="dark"] a.bg-slate-950 { background-color: #7c3aed !important; }
+html[data-theme="dark"] a.bg-white.text-violet-700 { background-color: #fff !important; color: #6d28d9 !important; }
+html[data-theme="dark"] .blur-2xl, html[data-theme="dark"] .blur-3xl { opacity: 0.15; }

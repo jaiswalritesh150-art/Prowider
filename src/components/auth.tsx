@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
 export function AuthLayout({ active, title, intro, children }: { active: "/login" | "/register"; title: string; intro: string; children: React.ReactNode }) {
-  return <main className="light grid lg:grid-cols-2">
+  return <main className="light grid min-h-screen lg:grid-cols-2">
     <aside className="hidden flex-col justify-between border-r border-slate-800 bg-gray-900 p-12 text-white lg:flex">
       <div><Brand /></div>
       <div>
